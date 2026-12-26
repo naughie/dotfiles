@@ -1,34 +1,19 @@
-local function file_exists(path)
-    local stat = vim.uv.fs_stat(path, nil)
-    return stat ~= nil
-end
-
 local function find_js_project_root(bufnr)
-    local current_buf_path = vim.api.nvim_buf_get_name(bufnr)
-
-    if current_buf_path == '' then
+    if vim.api.nvim_buf_get_name(bufnr) == "" then
         return nil
     end
 
-    local current_dir = vim.fs.dirname(current_buf_path)
+    local root = vim.fs.root(bufnr, {
+        { "deno.json", "deno.jsonc", "package.json" },
+    })
 
-    while true do
-        if file_exists(current_dir .. '/deno.json') or file_exists(current_dir .. '/deno.jsonc') then
-            return current_dir
-        end
+    if not root then
+        return nil
+    end
 
-        if file_exists(current_dir .. '/package.json') then
-            return nil
-        end
-
-        local parent_dir = vim.fs.dirname(current_dir)
-
-        -- if current_dir == '/'
-        if parent_dir == current_dir then
-            break
-        end
-
-        current_dir = parent_dir
+    if vim.uv.fs_stat(root .. "/deno.json")
+        or vim.uv.fs_stat(root .. "/deno.jsonc") then
+        return root
     end
 
     return nil

@@ -7,7 +7,7 @@ local lsp = {
     "ruff",
     "rust_analyzer",
     "texlab",
-    "ts_ls",
+    "tsc",
 }
 
 local function define_keymaps(bufnr)
