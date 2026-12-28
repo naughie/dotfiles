@@ -301,7 +301,7 @@ function naughie_open_dir(dir)
     vim.cmd('tabnew | vsplit | vsplit | cd ' .. vim.fn.fnameescape(dir))
 end
 
-local eq_win_augroup = vim.api.nvim_create_augroup('NaughieEqualizeWindows', { clear = true }),
+local eq_win_augroup = vim.api.nvim_create_augroup('NaughieEqualizeWindows', { clear = true })
 vim.api.nvim_create_autocmd('UIEnter', {
     group = eq_win_augroup,
     callback = function()
